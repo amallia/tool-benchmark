@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions & ideas
-    url: https://github.com/amallia/tool-benchmark/discussions
+    url: https://github.com/amallia/vouch/discussions
     about: Methodology, metrics, roadmap, and RFCs happen in Discussions.
   - name: Security vulnerability
-    url: https://github.com/amallia/tool-benchmark/security/advisories/new
+    url: https://github.com/amallia/vouch/security/advisories/new
     about: Please report vulnerabilities privately.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Point every link at your fork/org: python3 tools/set_repo.py my-org/tool-benchmark"""
+"""Point every link at your fork/org: python3 tools/set_repo.py my-org/vouch"""
 import os
 import sys
 
@@ -15,7 +15,7 @@ for dp, dns, fns in os.walk(root):
             continue
         p = os.path.join(dp, fn)
         s = open(p, encoding="utf-8").read()
-        t = s.replace("OWNER/tool-benchmark", f"{owner}/{repo}").replace("OWNER.github.io/tool-benchmark", f"{owner}.github.io/{repo}")
+        t = s.replace("OWNER/vouch", f"{owner}/{repo}").replace("OWNER.github.io/vouch", f"{owner}.github.io/{repo}")
         if t != s:
             open(p, "w", encoding="utf-8").write(t)
             n += 1

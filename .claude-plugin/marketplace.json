@@ -1,5 +1,5 @@
 {
-  "name": "tool-benchmark",
+  "name": "vouch",
   "owner": {"name": "Antonio Mallia"},
-  "plugins": [{"name": "tool-benchmark", "source": "./", "description": "Local-first, verifiable tool benchmarking"}]
+  "plugins": [{"name": "vouch", "source": "./", "description": "Local-first, verifiable tool benchmarking"}]
 }

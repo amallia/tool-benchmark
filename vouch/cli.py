@@ -1,4 +1,4 @@
-"""`tool-benchmark` command: one entry point for the scripts, plus install-skill and selftest."""
+"""`vouch` command: one entry point for the scripts, plus install-skill and selftest."""
 import os
 import shutil
 import subprocess
@@ -6,8 +6,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# installed wheel: tool_benchmark/skill ; source checkout: <repo>/skills/tool-benchmark
-SKILL = next(p for p in (os.path.join(HERE, "skill"), os.path.join(os.path.dirname(HERE), "skills", "tool-benchmark"))
+# installed wheel: vouch/skill ; source checkout: <repo>/skills/vouch
+SKILL = next(p for p in (os.path.join(HERE, "skill"), os.path.join(os.path.dirname(HERE), "skills", "vouch"))
              if os.path.isdir(p))
 SCRIPTS = os.path.join(SKILL, "scripts")
 
@@ -18,7 +18,7 @@ COMMANDS = {  # cli verb -> (script, args prefix)
     "replicate": ("replicate.py", []),
 }
 
-USAGE = """tool-benchmark <command> [args]   (each command takes --help)
+USAGE = """vouch <command> [args]   (each command takes --help)
 
   run | check | dataset | judge | score | report | seal | export | verify | replicate
   mcp                     start the local MCP server (stdio)
@@ -33,9 +33,9 @@ def install_skill(args):
     if "--dest" in args:
         dests.append(args[args.index("--dest") + 1])
     if "--claude" in args or not dests and "--codex" not in args:
-        dests.append(os.path.expanduser("~/.claude/skills/tool-benchmark"))
+        dests.append(os.path.expanduser("~/.claude/skills/vouch"))
     if "--codex" in args:
-        dests.append(os.path.expanduser("~/.codex/skills/tool-benchmark"))
+        dests.append(os.path.expanduser("~/.codex/skills/vouch"))
     for d in dests:
         if os.path.exists(d):
             shutil.rmtree(d)
@@ -72,7 +72,7 @@ def main(argv=None):
         return
     cmd, rest = argv[0], argv[1:]
     if cmd == "mcp":
-        from tool_benchmark import mcp_server  # noqa: F401  (installed) or fall back to source
+        from vouch import mcp_server  # noqa: F401  (installed) or fall back to source
         mcp_server.main()
     elif cmd == "install-skill":
         install_skill(rest)

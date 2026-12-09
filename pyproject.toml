@@ -3,7 +3,7 @@ requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tool-benchmark"
+name = "vouchbench"
 version = "2.0.0"
 description = "Local-first, verifiable benchmarking of APIs, tools and MCP servers: signed evidence bundles anyone can verify and replicate."
 readme = "README.md"
@@ -19,20 +19,20 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://amallia.github.io/tool-benchmark/"
-Repository = "https://github.com/amallia/tool-benchmark"
-Issues = "https://github.com/amallia/tool-benchmark/issues"
+Homepage = "https://amallia.github.io/vouch/"
+Repository = "https://github.com/amallia/vouch"
+Issues = "https://github.com/amallia/vouch/issues"
 
 [project.scripts]
-tool-benchmark = "tool_benchmark.cli:main"
-tool-benchmark-mcp = "tool_benchmark.mcp_server:main"
+vouch = "vouch.cli:main"
+vouch-mcp = "vouch.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["tool_benchmark"]
+packages = ["vouch"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"skills/tool-benchmark" = "tool_benchmark/skill"
-"server/mcp_server.py" = "tool_benchmark/mcp_server.py"
+"skills/vouch" = "vouch/skill"
+"server/mcp_server.py" = "vouch/mcp_server.py"
 
 [tool.hatch.build.targets.sdist]
 exclude = ["site", "registry", ".github"]

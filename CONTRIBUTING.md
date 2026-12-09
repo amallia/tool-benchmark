@@ -1,17 +1,17 @@
 # Contributing
 
-Thanks for helping. tool-benchmark only works if it's built in the open by people with different interests:
+Thanks for helping. vouch only works if it's built in the open by people with different interests:
 researchers, builders, buyers, and vendors. Every kind of contribution counts.
 
 ## Ways to contribute
 
 | You want to… | Do this |
 |---|---|
-| Benchmark something new | Open a **[new category](../../issues/new?template=new-category.yml)** issue, then a PR adding `skills/tool-benchmark/references/categories/<category>.md` (+ `templates/<category>/providers.json`). Start from `_template.md`. |
+| Benchmark something new | Open a **[new category](../../issues/new?template=new-category.yml)** issue, then a PR adding `skills/vouch/references/categories/<category>.md` (+ `templates/<category>/providers.json`). Start from `_template.md`. |
 | Add or fix a provider adapter | Open a **[provider adapter](../../issues/new?template=provider-adapter.yml)** issue or send a PR to `templates/<category>/providers.json`. New adapters land as `"verified": false`. |
-| Mark an adapter verified | Run it live (`tool-benchmark check` + a 3-query smoke run) and comment on the PR with the output. If you don't work for that vendor, a maintainer flips `verified` to true. |
+| Mark an adapter verified | Run it live (`vouch check` + a 3-query smoke run) and comment on the PR with the output. If you don't work for that vendor, a maintainer flips `verified` to true. |
 | Publish a result | See [registry/README.md](registry/README.md): one JSON file per bundle, verified by CI. |
-| Replicate someone's result | `tool-benchmark replicate --bundle <url> --out MY_RUN`, then open a **[replication](../../issues/new?template=replication.yml)** issue with your signed `attestation.json(.sig)`. |
+| Replicate someone's result | `vouch replicate --bundle <url> --out MY_RUN`, then open a **[replication](../../issues/new?template=replication.yml)** issue with your signed `attestation.json(.sig)`. |
 | Improve the code | Small focused PRs. Run `python3 tests/run_tests.py` first. |
 | Improve the docs or site | `site/` is plain HTML/CSS/JS with no build step. Open `site/index.html` locally. |
 
@@ -36,7 +36,7 @@ things credible (see [GOVERNANCE.md](GOVERNANCE.md)):
 
 ```
 python3 tests/run_tests.py            # full end-to-end suite (~20s, needs ssh-keygen)
-python3 -m tool_benchmark.cli selftest
+python3 -m vouch.cli selftest
 python3 tools/build_registry.py       # verify all registry entries locally
 ```
 

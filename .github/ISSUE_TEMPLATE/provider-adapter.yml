@@ -19,7 +19,7 @@ body:
     attributes: {label: Adapter JSON, render: json}
   - type: textarea
     id: smoke
-    attributes: {label: Smoke test output, description: "`tool-benchmark check` + `tool-benchmark run --limit 3` output (keys are never printed)", render: text}
+    attributes: {label: Smoke test output, description: "`vouch check` + `vouch run --limit 3` output (keys are never printed)", render: text}
   - type: input
     id: affiliation
     attributes: {label: Your affiliation with this provider (or "none")}

@@ -19,13 +19,13 @@ import tempfile
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = os.path.join(ROOT, "skills", "tool-benchmark", "scripts")
+SCRIPTS = os.path.join(ROOT, "skills", "vouch", "scripts")
 REQUIRED = ("title", "category", "author", "bundle_url", "bundle_sha256", "root")
 
 
 def fetch(url, dest):
     if url.startswith(("http://", "https://")):
-        req = urllib.request.Request(url, headers={"User-Agent": "tool-benchmark-registry"})
+        req = urllib.request.Request(url, headers={"User-Agent": "vouch-registry"})
         with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
             f.write(r.read())
     else:  # local path (tests, or bundles committed next to the entry)

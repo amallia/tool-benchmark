@@ -130,7 +130,7 @@ class StdioMCP:
         self.ids = itertools.count(1)
         self.lock = threading.Lock()
         self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
-                                "clientInfo": {"name": "tool-benchmark", "version": "2"}}, timeout=60)
+                                "clientInfo": {"name": "vouch", "version": "2"}}, timeout=60)
         self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def _send(self, msg):
@@ -199,7 +199,7 @@ def call_mcp_http(p, query, k, timeout):
         if p["id"] not in _sessions:
             init, sid = _mcp_http_post(p, {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {
                 "protocolVersion": "2025-06-18", "capabilities": {},
-                "clientInfo": {"name": "tool-benchmark", "version": "2"}}}, 60)
+                "clientInfo": {"name": "vouch", "version": "2"}}}, 60)
             _mcp_http_post(p, {"jsonrpc": "2.0", "method": "notifications/initialized"}, 60, sid)
             _sessions[p["id"]] = sid
     msg = {"jsonrpc": "2.0", "id": random.randint(1, 1 << 30), "method": "tools/call",

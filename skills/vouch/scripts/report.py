@@ -228,7 +228,7 @@ def main():
     # 1. title block
     d.h(1, title)
     d.p(f"Run window: {window} · Queries: {sc['n_queries']} · k={k} · Providers tested: {len(P)} · "
-        f"Report generated {as_of} by tool-benchmark v{VERSION}")
+        f"Report generated {as_of} by vouch v{VERSION}")
     d.p("**Disclosure:** " + (lmeta.get("disclosure") or "none declared"))
 
     # 2. executive summary
@@ -404,7 +404,7 @@ def main():
 
     # 14. repro
     d.h(2, "13. Reproducibility")
-    d.ul([f"tool-benchmark v{meta.get('skill_version')}; providers config sha256 {meta.get('providers_hash')}; "
+    d.ul([f"vouch v{meta.get('skill_version')}; providers config sha256 {meta.get('providers_hash')}; "
           f"dataset sha256 {meta.get('dataset_hash')}.",
           "Sessions: " + "; ".join(f"{s['started']}→{s['ended']} ({s['calls']} calls, {s['failed']} failed)" for s in sessions)])
     d.raw_md("```\npython3 scripts/bench.py run --providers RUN/providers.json --dataset RUN/dataset.jsonl --out NEW_RUN "

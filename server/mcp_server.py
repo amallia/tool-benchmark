@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""tool-benchmark local MCP server (stdio, stdlib only).
+"""vouch local MCP server (stdio, stdlib only).
 
 Runs entirely on your machine. The agent calls these tools; the deterministic scripts do the measuring,
 recording, scoring and signing. API keys are read by this process from the environment or from
-~/.config/tool-benchmark/.env (KEY=value lines) and never pass through the agent's context.
+~/.config/vouch/.env (KEY=value lines) and never pass through the agent's context.
 
 Register it:
-  any client  : command `uvx`, args ["--from", "git+https://github.com/amallia/tool-benchmark", "tool-benchmark-mcp"]
+  any client  : command `uvx`, args ["--from", "git+https://github.com/amallia/vouch", "vouch-mcp"]
   Claude Code : bundled with the plugin (.mcp.json)
-  Install buttons for each client: https://amallia.github.io/tool-benchmark/
+  Install buttons for each client: https://amallia.github.io/vouch/
 """
 import json
 import os
@@ -17,11 +17,11 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_CANDIDATES = [os.environ.get("TOOL_BENCHMARK_SCRIPTS", ""),
+_CANDIDATES = [os.environ.get("VOUCH_SCRIPTS", ""),
                os.path.join(HERE, "skill", "scripts"),                                  # installed package
-               os.path.join(os.path.dirname(HERE), "skills", "tool-benchmark", "scripts")]  # source checkout / plugin
+               os.path.join(os.path.dirname(HERE), "skills", "vouch", "scripts")]  # source checkout / plugin
 SCRIPTS = next(p for p in _CANDIDATES if p and os.path.isdir(p))
-ENV_FILE = os.path.expanduser(os.environ.get("TOOL_BENCHMARK_ENV", "~/.config/tool-benchmark/.env"))
+ENV_FILE = os.path.expanduser(os.environ.get("VOUCH_ENV", "~/.config/vouch/.env"))
 PROTOCOL = "2025-06-18"
 
 
@@ -190,8 +190,8 @@ def main():
             if method == "initialize":
                 res = {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL),
                        "capabilities": {"tools": {}},
-                       "serverInfo": {"name": "tool-benchmark", "version": "2.0.0"},
-                       "instructions": "Local, verifiable benchmarking of APIs/tools. Follow the tool-benchmark skill: "
+                       "serverInfo": {"name": "vouch", "version": "2.0.0"},
+                       "instructions": "Local, verifiable benchmarking of APIs/tools. Follow the vouch skill: "
                                        "map -> run -> judge -> score -> report -> seal -> export/verify."}
             elif method == "tools/list":
                 res = {"tools": TOOLS}

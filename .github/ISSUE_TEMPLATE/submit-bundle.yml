@@ -15,7 +15,7 @@ body:
     validations: {required: true}
   - type: textarea
     id: verify
-    attributes: {label: Output of `tool-benchmark verify <bundle> --github <you>`, render: text}
+    attributes: {label: Output of `vouch verify <bundle> --github <you>`, render: text}
     validations: {required: true}
   - type: textarea
     id: disclosure

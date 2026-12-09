@@ -8,7 +8,7 @@ the bundle.
 
 | Actor | Trusted to | Not trusted to |
 |---|---|---|
-| The agent (Claude, Codex, ...) | orchestrate, write adapters, write commentary in notes.md | produce any number. Numbers come only from scripts, and the agent never sees API keys (the MCP server loads them from `~/.config/tool-benchmark/.env`) |
+| The agent (Claude, Codex, ...) | orchestrate, write adapters, write commentary in notes.md | produce any number. Numbers come only from scripts, and the agent never sees API keys (the MCP server loads them from `~/.config/vouch/.env`) |
 | The scripts (this plugin) | call providers, record, score, render, sign | the code is open and small; verifiers run their own copy |
 | The author | run the benchmark honestly | edit results: every edit is caught (see below) |
 | Providers | return what they return | nothing; their raw responses are kept as evidence |
@@ -16,7 +16,7 @@ the bundle.
 ## Layers of verification (`verify.py`)
 
 1. **Integrity**: every file's SHA-256 is in `manifest.json`, and the root hash covers all of them.
-2. **Authorship**: `manifest.json.sig` is an OpenSSH signature (`ssh-keygen -Y sign`, namespace `tool-benchmark`).
+2. **Authorship**: `manifest.json.sig` is an OpenSSH signature (`ssh-keygen -Y sign`, namespace `vouch`).
    Verifiers check it against keys *they* trust: `--github <handle>` uses `github.com/<handle>.keys`. No PKI or accounts are needed.
 3. **Evidence**: every row of results is re-parsed from the raw response body stored under `evidence/raw/<sha256>.json`.
    An edited result row no longer matches its body.

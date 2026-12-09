@@ -22,7 +22,7 @@ jobs:
           python -m pip install build
           python -m build
           mkdir -p extra
-          python -c "import sys; sys.path.insert(0,'skills/tool-benchmark/scripts'); import trust; print('tool_code_sha256', trust.code_hash())" > extra/CODE_FINGERPRINT.txt
+          python -c "import sys; sys.path.insert(0,'skills/vouch/scripts'); import trust; print('tool_code_sha256', trust.code_hash())" > extra/CODE_FINGERPRINT.txt
           (cd dist && sha256sum *) > extra/SHA256SUMS
       - name: GitHub release
         env:

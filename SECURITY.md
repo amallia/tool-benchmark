@@ -1,6 +1,6 @@
 # Security policy
 
-tool-benchmark runs on people's machines, handles API keys, and produces artifacts others rely on, so security reports
+vouch runs on people's machines, handles API keys, and produces artifacts others rely on, so security reports
 are very welcome.
 
 **Report privately** via GitHub's "Report a vulnerability" (Security tab → Advisories). Please don't open public issues for vulnerabilities.
@@ -12,4 +12,4 @@ Especially in scope:
 - the registry workflow running untrusted code from pull requests.
 
 Known, documented limits (not vulnerabilities): an author can fabricate raw responses and still produce a consistent
-bundle, and timestamps are self-reported. See `skills/tool-benchmark/references/trust-model.md`.
+bundle, and timestamps are self-reported. See `skills/vouch/references/trust-model.md`.

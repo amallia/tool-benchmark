@@ -1,18 +1,18 @@
 ---
-name: tool-benchmark
+name: vouch
 description: Local-first, verifiable benchmarking of a category of APIs/tools (web search, fetch/scraping, embeddings, rerankers, any MCP server). Maps the market, runs head-to-head comparisons with raw-evidence capture, writes a standard report, and seals it into a signed bundle that anyone can verify or replicate offline. Use when asked to compare providers, benchmark APIs or MCP servers, map a tool market, or verify/replicate someone's benchmark.
 ---
 
-# Tool Benchmark (local, verifiable)
+# Vouch (local, verifiable)
 
 **Principle: the agent orchestrates, the scripts measure.** You (the agent) never type a result, score or
 report number. Every number comes from `scripts/` and is recomputable from raw evidence. Your words go only
 into `landscape.json` (market facts with sources) and `notes.md` (commentary). That separation is what makes
 the output trustworthy. Read `references/trust-model.md` once.
 
-Everything runs on this machine. Prefer the **tool-benchmark MCP tools** (`benchmark_*`) when they are available;
+Everything runs on this machine. Prefer the **vouch MCP tools** (`benchmark_*`) when they are available;
 otherwise call the scripts directly (`python3 SKILL_DIR/scripts/<name>.py`, stdlib only, Python 3.9+).
-API keys live in the environment or `~/.config/tool-benchmark/.env`; never ask the user to paste a key into chat,
+API keys live in the environment or `~/.config/vouch/.env`; never ask the user to paste a key into chat,
 and never print one.
 
 ```

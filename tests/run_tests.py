@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-S = os.path.join(ROOT, "skills", "tool-benchmark", "scripts")
+S = os.path.join(ROOT, "skills", "vouch", "scripts")
 SKILL = os.path.dirname(S)
 PY = sys.executable
 FAILS = []
@@ -159,7 +159,7 @@ def main():
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "benchmark_verify", "arguments": {"bundle": run}}}]
     r = subprocess.run([PY, srv], input="".join(json.dumps(m) + "\n" for m in msgs), capture_output=True, text=True, timeout=300)
     out = [json.loads(line) for line in r.stdout.splitlines() if line.strip()]
-    check("MCP initialize", out and out[0]["result"]["serverInfo"]["name"] == "tool-benchmark")
+    check("MCP initialize", out and out[0]["result"]["serverInfo"]["name"] == "vouch")
     check("MCP tools/list", len(out) > 1 and len(out[1]["result"]["tools"]) >= 10)
     check("MCP tools/call verify", len(out) > 2 and "integrity" in out[2]["result"]["content"][0]["text"])
 

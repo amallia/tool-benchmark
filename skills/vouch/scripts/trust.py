@@ -12,8 +12,8 @@ import subprocess
 import tempfile
 import urllib.request
 
-FORMAT = "tool-benchmark-bundle/1"
-NAMESPACE = "tool-benchmark"
+FORMAT = "vouch-bundle/1"
+NAMESPACE = "vouch"
 # files that live next to the manifest but are not covered by its root
 UNSEALED = {"manifest.json", "manifest.json.sig", "verification.json"}
 UNSEALED_DIRS = ("attestations/", ".logs/")

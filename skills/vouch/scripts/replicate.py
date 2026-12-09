@@ -117,7 +117,7 @@ def main():
     key = a.key or default_key()
     signed = bool(key and have_ssh_keygen())
     att = {
-        "format": "tool-benchmark-attestation/1", "original_root": m["root"],
+        "format": "vouch-attestation/1", "original_root": m["root"],
         "original_sealed_at": m["sealed_at"], "original_signer": (m.get("signer") or {}).get("fingerprint"),
         "replicated_at": utcnow(), "metric": metric, "n_queries": len(sample), "sample_seed": "root[:16]",
         "tolerance": a.tolerance, "kendall_tau": tau, "winner_holds": winner_holds,

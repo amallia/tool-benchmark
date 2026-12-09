@@ -1,5 +1,5 @@
 {
-  "name": "tool-benchmark",
+  "name": "vouch",
   "version": "2.0.0",
   "description": "Local-first, verifiable benchmarking of APIs and tools: map the market, run head-to-head comparisons with raw evidence capture, produce a standard report, sign it, and let anyone verify or replicate it offline.",
   "author": {"name": "Antonio Mallia"},

@@ -7,11 +7,11 @@ check runs again on every site build, weekly.
 ## Submit a result
 
 1. Run your benchmark and seal it with your GitHub identity:
-   `tool-benchmark seal --run RUN --identity github:<you>` (signs with `~/.ssh/id_ed25519`. The matching public key must be
+   `vouch seal --run RUN --identity github:<you>` (signs with `~/.ssh/id_ed25519`. The matching public key must be
    listed at `https://github.com/<you>.keys`, which it is if you use it for GitHub SSH.)
 2. Export and publish the bundle anywhere with a stable HTTPS URL, such as a GitHub release asset:
-   `tool-benchmark export --run RUN --out my-bench.tar.gz` (optionally `--withhold raw,judge,dataset,results`).
-3. Check it the same way CI will: `tool-benchmark verify my-bench.tar.gz --github <you>`.
+   `vouch export --run RUN --out my-bench.tar.gz` (optionally `--withhold raw,judge,dataset,results`).
+3. Check it the same way CI will: `vouch verify my-bench.tar.gz --github <you>`.
 4. Open a pull request that adds **only** `registry/bundles/<you>-<category>-<yyyymmdd>.json`:
 
 ```json

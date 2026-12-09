@@ -1,9 +1,9 @@
-// tool-benchmark site: no dependencies, no tracking.
+// vouch site: no dependencies, no tracking.
 (function () {
   "use strict";
 
   // Repo is derived from the GitHub Pages URL (<owner>.github.io/<repo>/), so forks work with no edits.
-  var FALLBACK_REPO = "amallia/tool-benchmark";
+  var FALLBACK_REPO = "amallia/vouch";
   function detectRepo() {
     var h = location.hostname, parts = location.pathname.split("/").filter(Boolean);
     if (/\.github\.io$/.test(h)) {
@@ -14,10 +14,10 @@
   }
   var REPO = detectRepo();
   var GIT = "git+https://github.com/" + REPO;
-  var UVX = "uvx --from " + GIT + " tool-benchmark";
-  var server = { command: "uvx", args: ["--from", GIT, "tool-benchmark-mcp"] };
-  var CONFIG_JSON = JSON.stringify({ "tool-benchmark": server }, null, 2);
-  var DESKTOP_JSON = JSON.stringify({ mcpServers: { "tool-benchmark": server } }, null, 2);
+  var UVX = "uvx --from " + GIT + " vouch";
+  var server = { command: "uvx", args: ["--from", GIT, "vouch-mcp"] };
+  var CONFIG_JSON = JSON.stringify({ "vouch": server }, null, 2);
+  var DESKTOP_JSON = JSON.stringify({ mcpServers: { "vouch": server } }, null, 2);
 
   function fill(t) {
     return t.replace(/\{REPO\}/g, REPO).replace(/\{UVX\}/g, UVX)
@@ -31,11 +31,11 @@
 
   // One-click deep links (formats from Cursor's and VS Code's MCP install-link docs)
   var links = {
-    cursor: "cursor://anysphere.cursor-deeplink/mcp/install?name=tool-benchmark&config=" +
+    cursor: "cursor://anysphere.cursor-deeplink/mcp/install?name=vouch&config=" +
       encodeURIComponent(btoa(JSON.stringify(server))),
-    vscode: "vscode:mcp/install?" + encodeURIComponent(JSON.stringify(Object.assign({ name: "tool-benchmark" }, server))),
+    vscode: "vscode:mcp/install?" + encodeURIComponent(JSON.stringify(Object.assign({ name: "vouch" }, server))),
     "vscode-insiders": "vscode-insiders:mcp/install?" +
-      encodeURIComponent(JSON.stringify(Object.assign({ name: "tool-benchmark" }, server)))
+      encodeURIComponent(JSON.stringify(Object.assign({ name: "vouch" }, server)))
   };
   document.querySelectorAll("[data-deeplink]").forEach(function (a) { a.href = links[a.getAttribute("data-deeplink")]; });
 

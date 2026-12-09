@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tool-benchmark: benchmarks you can verify</title>
+<title>vouch: benchmarks you can verify</title>
 <meta name="description" content="Open-source, local-first benchmarking for APIs, tools and MCP servers. Run on your machine, publish signed evidence, let anyone verify and replicate.">
-<meta property="og:title" content="tool-benchmark: benchmarks you can verify">
+<meta property="og:title" content="vouch: benchmarks you can verify">
 <meta property="og:description" content="Run locally. Publish signed evidence. Anyone can verify and replicate.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -13,7 +13,7 @@
 <body>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="22" height="22"> tool-benchmark</a>
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="22" height="22"> vouch</a>
     <nav>
       <a href="#install">Install</a>
       <a href="#how">How it works</a>
@@ -35,7 +35,7 @@
     <a class="btn primary" href="#install">Install in one click</a>
     <a class="btn" href="#results">Browse verified results</a>
   </div>
-  <pre class="term" aria-label="Example verification output"><span class="dim">$ tool-benchmark verify web-search-2026-12.tar.gz --github alice</span>
+  <pre class="term" aria-label="Example verification output"><span class="dim">$ vouch verify web-search-2026-12.tar.gz --github alice</span>
   <span class="ok">✔</span> tool          PASS  same code as the author (v2.0.0)
   <span class="ok">✔</span> integrity     PASS  2,057 files match the signed manifest
   <span class="ok">✔</span> authorship    PASS  signed with a key published at github.com/alice.keys
@@ -73,7 +73,7 @@
   <div class="panel" data-panel="claude-code">
     <p>Installs the full plugin: the skill, the local MCP server, and the <code>/benchmark</code>, <code>/verify-bundle</code> and <code>/replicate</code> commands. Run these two lines inside Claude Code:</p>
     <div class="code"><pre><code data-tpl="/plugin marketplace add {REPO}
-/plugin install tool-benchmark@tool-benchmark"></code></pre><button class="copy">Copy</button></div>
+/plugin install vouch@vouch"></code></pre><button class="copy">Copy</button></div>
     <p class="hint">Then try: <code>/benchmark web search APIs</code></p>
   </div>
 
@@ -81,7 +81,7 @@
     <p>Adds the local MCP server to Cursor. You'll see the exact command and can approve it before anything runs.</p>
     <a class="btn primary install" data-deeplink="cursor" href="#">Add to Cursor</a>
     <details><summary>What this installs</summary><div class="code"><pre><code data-tpl="{CONFIG_JSON}"></code></pre><button class="copy">Copy</button></div></details>
-    <p class="hint">Optional, gives the agent the full workflow: <code data-tpl="{UVX} install-skill --dest .cursor/skills/tool-benchmark"></code></p>
+    <p class="hint">Optional, gives the agent the full workflow: <code data-tpl="{UVX} install-skill --dest .cursor/skills/vouch"></code></p>
   </div>
 
   <div class="panel" data-panel="vscode" hidden>
@@ -93,9 +93,9 @@
 
   <div class="panel" data-panel="codex" hidden>
     <p>1. Register the MCP server in <code>~/.codex/config.toml</code>:</p>
-    <div class="code"><pre><code data-tpl="[mcp_servers.tool-benchmark]
+    <div class="code"><pre><code data-tpl="[mcp_servers.vouch]
 command = &quot;uvx&quot;
-args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;tool-benchmark-mcp&quot;]"></code></pre><button class="copy">Copy</button></div>
+args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;vouch-mcp&quot;]"></code></pre><button class="copy">Copy</button></div>
     <p>2. Install the skill (if your Codex version supports skills; otherwise copy <code>AGENTS.md</code> into your project):</p>
     <div class="code"><pre><code data-tpl="{UVX} install-skill --codex"></code></pre><button class="copy">Copy</button></div>
   </div>
@@ -113,7 +113,7 @@ args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;too
     <p class="hint">Prefer a permanent install? <code data-tpl="pipx install git+https://github.com/{REPO}"></code></p>
   </div>
 
-  <p class="keys"><strong>API keys:</strong> put them in <code>~/.config/tool-benchmark/.env</code> (one <code>NAME=value</code> per line).
+  <p class="keys"><strong>API keys:</strong> put them in <code>~/.config/vouch/.env</code> (one <code>NAME=value</code> per line).
     The MCP server loads them for the scripts. They never go through your agent, and they're scrubbed from everything that gets recorded.</p>
 </section>
 
@@ -142,7 +142,7 @@ args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;too
     <p>An author could fabricate raw responses and still sign a consistent bundle. Only independent replication catches that,
       which is why attestations matter, and why results here show how many each bundle has. Timestamps are self-reported unless anchored externally,
       and APIs drift, so old results may legitimately differ. Benchmark design (which queries, which settings) is disclosed, not proven fair.
-      <a data-repo-href="/blob/main/skills/tool-benchmark/references/trust-model.md" href="#">Read the full trust model →</a></p>
+      <a data-repo-href="/blob/main/skills/vouch/references/trust-model.md" href="#">Read the full trust model →</a></p>
   </div>
 </section>
 
@@ -157,7 +157,7 @@ args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;too
 
 <section id="community" class="wrap">
   <h2>Built in the open</h2>
-  <p class="sub">tool-benchmark is vendor-neutral and community-run. Vendors are welcome as contributors, and their own entries are always reviewed by people outside the vendor.</p>
+  <p class="sub">vouch is vendor-neutral and community-run. Vendors are welcome as contributors, and their own entries are always reviewed by people outside the vendor.</p>
   <div class="contrib">
     <a class="card" data-repo-href="/issues/new?template=new-category.yml" href="#"><h3>Propose a category</h3><p>Rerankers, OCR, browser agents… open a category pack with providers, datasets and metrics.</p></a>
     <a class="card" data-repo-href="/issues/new?template=provider-adapter.yml" href="#"><h3>Add a provider</h3><p>Contribute an HTTP or MCP adapter. It's marked verified once someone outside the vendor has run it.</p></a>
