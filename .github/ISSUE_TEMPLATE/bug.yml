@@ -1,0 +1,14 @@
+name: Bug report
+description: Something doesn't work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened and what you expected}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: Steps / command, render: text}
+  - type: input
+    id: env
+    attributes: {label: OS, Python version, agent (Claude Code / Codex / Cursor / CLI)}

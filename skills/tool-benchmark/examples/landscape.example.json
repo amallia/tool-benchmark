@@ -1,0 +1,12 @@
+{
+  "meta": {"category": "web-search (mock)", "scope": "Pipeline self-test with fake providers", "mapped_on": "2026-12-09",
+           "author": "", "disclosure": "Mock data, no real vendors."},
+  "providers": [
+    {"id": "alpha", "name": "Alpha", "segment": "llm-native", "index": "own", "price_per_1k_usd": 8, "free_tier": "1k/mo", "testable": true},
+    {"id": "beta", "name": "Beta", "segment": "first-party-index", "index": "own", "price_per_1k_usd": 3, "free_tier": "2k/mo", "testable": true},
+    {"id": "gamma", "name": "Gamma", "segment": "serp-scraper", "index": "reseller", "price_per_1k_usd": 1, "free_tier": "", "testable": true},
+    {"id": "delta", "name": "Delta", "segment": "answer-engine", "index": "mixed", "price_per_1k_usd": 12, "free_tier": "", "testable": true},
+    {"id": "epsilon", "name": "Epsilon", "segment": "first-party-index", "index": "own", "price_per_1k_usd": null, "testable": false, "not_testable_reason": "sales-gated, no self-serve keys"}
+  ],
+  "public_benchmarks": [{"name": "SimpleQA", "publisher": "OpenAI", "publisher_is_vendor": false, "what_it_measures": "short factual QA"}]
+}

@@ -1,0 +1,36 @@
+name: Release
+# Push a signed tag (git tag -s v2.0.1) to publish. Each release records the code fingerprint that
+# bundles embed, so verifiers can install exactly the version that produced a bundle.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test
+        run: python tests/run_tests.py
+      - name: Build
+        run: |
+          python -m pip install build
+          python -m build
+          mkdir -p extra
+          python -c "import sys; sys.path.insert(0,'skills/tool-benchmark/scripts'); import trust; print('tool_code_sha256', trust.code_hash())" > extra/CODE_FINGERPRINT.txt
+          (cd dist && sha256sum *) > extra/SHA256SUMS
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/* extra/* --generate-notes --verify-tag
+      - name: Publish to PyPI (trusted publishing, enable by setting repo variable PYPI_PUBLISH=true)
+        if: vars.PYPI_PUBLISH == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true

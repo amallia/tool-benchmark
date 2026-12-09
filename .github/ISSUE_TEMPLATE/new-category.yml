@@ -1,0 +1,32 @@
+name: Propose a category
+description: Add a new kind of tool to benchmark (rerankers, OCR, browser agents, ...)
+labels: ["category"]
+body:
+  - type: input
+    id: category
+    attributes: {label: Category name, placeholder: "e.g. rerankers"}
+    validations: {required: true}
+  - type: textarea
+    id: providers
+    attributes: {label: Known providers, description: "Names and links to their API docs. Include open-source options."}
+    validations: {required: true}
+  - type: textarea
+    id: datasets
+    attributes: {label: Public datasets / gold labels, description: "What can be measured objectively? Licenses?"}
+  - type: textarea
+    id: metrics
+    attributes: {label: Metrics, description: "Primary quality metric, ops metrics (latency, cost), diagnostics."}
+  - type: textarea
+    id: comparability
+    attributes: {label: Settings to pin for a fair comparison}
+  - type: checkboxes
+    id: coi
+    attributes:
+      label: Disclosure
+      options:
+        - label: I have disclosed below any affiliation with a provider in this category.
+          required: true
+  - type: input
+    id: affiliation
+    attributes: {label: Affiliation (or "none")}
+    validations: {required: true}

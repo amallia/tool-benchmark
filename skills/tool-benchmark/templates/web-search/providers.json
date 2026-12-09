@@ -1,0 +1,306 @@
+{
+  "category": "web-search",
+  "_note": "Starting adapters written from memory: every endpoint, field and price MUST be checked against the provider's current docs in Phase 1. Set verified=true and fill in pricing only after a live smoke test.",
+  "defaults": {
+    "timeout_s": 30,
+    "retries": 2,
+    "k": 10
+  },
+  "providers": [
+    {
+      "id": "exa",
+      "name": "Exa",
+      "type": "http",
+      "verified": false,
+      "settings_note": "type=auto, highlights on",
+      "pricing": {},
+      "docs": "https://docs.exa.ai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.exa.ai/search",
+        "headers": {
+          "x-api-key": "${EXA_API_KEY}"
+        },
+        "json": {
+          "query": "{{query}}",
+          "numResults": "{{k}}",
+          "contents": {
+            "highlights": true
+          }
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "highlights.0",
+          "date": "publishedDate"
+        }
+      }
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily (basic)",
+      "type": "http",
+      "verified": false,
+      "settings_note": "search_depth=basic",
+      "pricing": {},
+      "docs": "https://docs.tavily.com",
+      "request": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "headers": {
+          "Authorization": "Bearer ${TAVILY_API_KEY}"
+        },
+        "json": {
+          "query": "{{query}}",
+          "max_results": "{{k}}",
+          "search_depth": "basic"
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "content"
+        }
+      }
+    },
+    {
+      "id": "brave",
+      "name": "Brave Search API",
+      "type": "http",
+      "verified": false,
+      "settings_note": "web endpoint, country=us",
+      "pricing": {},
+      "docs": "https://api-dashboard.search.brave.com/app/documentation",
+      "request": {
+        "method": "GET",
+        "url": "https://api.search.brave.com/res/v1/web/search",
+        "headers": {
+          "X-Subscription-Token": "${BRAVE_API_KEY}",
+          "Accept": "application/json"
+        },
+        "params": {
+          "q": "{{query}}",
+          "count": "{{k}}",
+          "country": "us"
+        }
+      },
+      "response": {
+        "results_path": "web.results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "description"
+        }
+      }
+    },
+    {
+      "id": "serper",
+      "name": "Serper (Google SERP)",
+      "type": "http",
+      "verified": false,
+      "settings_note": "gl=us hl=en",
+      "pricing": {},
+      "docs": "https://serper.dev",
+      "request": {
+        "method": "POST",
+        "url": "https://google.serper.dev/search",
+        "headers": {
+          "X-API-KEY": "${SERPER_API_KEY}"
+        },
+        "json": {
+          "q": "{{query}}",
+          "num": "{{k}}",
+          "gl": "us",
+          "hl": "en"
+        }
+      },
+      "response": {
+        "results_path": "organic",
+        "fields": {
+          "url": "link",
+          "title": "title",
+          "snippet": "snippet"
+        }
+      }
+    },
+    {
+      "id": "serpapi",
+      "name": "SerpAPI (Google)",
+      "type": "http",
+      "verified": false,
+      "settings_note": "engine=google gl=us",
+      "pricing": {},
+      "docs": "https://serpapi.com/search-api",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "params": {
+          "engine": "google",
+          "q": "{{query}}",
+          "num": "{{k}}",
+          "gl": "us",
+          "hl": "en",
+          "api_key": "${SERPAPI_API_KEY}"
+        }
+      },
+      "response": {
+        "results_path": "organic_results",
+        "fields": {
+          "url": "link",
+          "title": "title",
+          "snippet": "snippet"
+        }
+      }
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity Search API",
+      "type": "http",
+      "verified": false,
+      "settings_note": "",
+      "pricing": {},
+      "docs": "https://docs.perplexity.ai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/search",
+        "headers": {
+          "Authorization": "Bearer ${PERPLEXITY_API_KEY}"
+        },
+        "json": {
+          "query": "{{query}}",
+          "max_results": "{{k}}"
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "snippet",
+          "date": "date"
+        }
+      }
+    },
+    {
+      "id": "linkup",
+      "name": "Linkup (standard)",
+      "type": "http",
+      "verified": false,
+      "settings_note": "depth=standard",
+      "pricing": {},
+      "docs": "https://docs.linkup.so",
+      "request": {
+        "method": "POST",
+        "url": "https://api.linkup.so/v1/search",
+        "headers": {
+          "Authorization": "Bearer ${LINKUP_API_KEY}"
+        },
+        "json": {
+          "q": "{{query}}",
+          "depth": "standard",
+          "outputType": "searchResults"
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "name",
+          "snippet": "content"
+        }
+      }
+    },
+    {
+      "id": "parallel",
+      "name": "Parallel Search",
+      "type": "http",
+      "verified": false,
+      "disabled": true,
+      "settings_note": "TODO: fill from docs (beta API, request shape changes)",
+      "pricing": {},
+      "docs": "https://docs.parallel.ai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.parallel.ai/v1beta/search",
+        "headers": {
+          "x-api-key": "${PARALLEL_API_KEY}"
+        },
+        "json": {
+          "objective": "{{query}}",
+          "max_results": "{{k}}"
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "excerpts.0"
+        }
+      }
+    },
+    {
+      "id": "seltz",
+      "name": "Seltz",
+      "type": "http",
+      "verified": false,
+      "disabled": true,
+      "settings_note": "TODO: fill from Seltz API docs",
+      "pricing": {},
+      "request": {
+        "method": "POST",
+        "url": "https://api.seltz.ai/TODO",
+        "headers": {
+          "Authorization": "Bearer ${SELTZ_API_KEY}"
+        },
+        "json": {
+          "query": "{{query}}",
+          "k": "{{k}}"
+        }
+      },
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "snippet"
+        }
+      }
+    },
+    {
+      "id": "example-mcp",
+      "name": "Example vendor via its MCP server",
+      "type": "mcp",
+      "verified": false,
+      "disabled": true,
+      "settings_note": "TEMPLATE: replace command/tool/arguments with a real MCP server (check its tools/list)",
+      "command": [
+        "npx",
+        "-y",
+        "VENDOR-mcp-server"
+      ],
+      "env": {
+        "VENDOR_API_KEY": "${VENDOR_API_KEY}"
+      },
+      "tool": "search",
+      "arguments": {
+        "query": "{{query}}",
+        "num_results": "{{k}}"
+      },
+      "pricing": {},
+      "response": {
+        "results_path": "results",
+        "fields": {
+          "url": "url",
+          "title": "title",
+          "snippet": "text"
+        }
+      }
+    }
+  ]
+}

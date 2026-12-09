@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tool-benchmark: benchmarks you can verify</title>
+<meta name="description" content="Open-source, local-first benchmarking for APIs, tools and MCP servers. Run on your machine, publish signed evidence, let anyone verify and replicate.">
+<meta property="og:title" content="tool-benchmark: benchmarks you can verify">
+<meta property="og:description" content="Run locally. Publish signed evidence. Anyone can verify and replicate.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="22" height="22"> tool-benchmark</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#community">Community</a>
+      <a class="gh" data-repo-link="" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <p class="eyebrow">Open source · Apache-2.0 · runs on your machine</p>
+  <h1>Benchmarks you can <em>verify</em>,<br>not just believe.</h1>
+  <p class="lede">An open toolkit for your coding agent. It maps a market of APIs, tools or MCP servers, runs the comparisons
+    <strong>locally</strong> with your own keys and MCPs, and publishes a signed bundle of raw evidence.
+    Anyone can re-check every number offline, or rerun it themselves.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Install in one click</a>
+    <a class="btn" href="#results">Browse verified results</a>
+  </div>
+  <pre class="term" aria-label="Example verification output"><span class="dim">$ tool-benchmark verify web-search-2026-12.tar.gz --github alice</span>
+  <span class="ok">✔</span> tool          PASS  same code as the author (v2.0.0)
+  <span class="ok">✔</span> integrity     PASS  2,057 files match the signed manifest
+  <span class="ok">✔</span> authorship    PASS  signed with a key published at github.com/alice.keys
+  <span class="ok">✔</span> evidence      PASS  1,437 results re-parsed from raw responses
+  <span class="ok">✔</span> judge         PASS  12,127 grades re-parsed from stored judge replies
+  <span class="ok">✔</span> scores        PASS  every metric, CI and ranking recomputed exactly
+  <span class="ok">✔</span> report        PASS  report re-renders byte-for-byte
+  <span class="ok">✔</span> timeline      PASS  calls inside the recorded sessions
+  <span class="ok">✔</span> attestations  PASS  CONFIRMED by 2 independent replicators
+
+<span class="ok">VERIFIED</span></pre>
+</section>
+
+<section class="pillars wrap">
+  <div><h3>Local-first</h3><p>The harness, your API keys, your data and an optional local judge model all stay on your machine. Nothing is uploaded unless you choose to share.</p></div>
+  <div><h3>Your MCPs</h3><p>Any MCP server, local or remote, can be a benchmark target, or the route to an API you already use.</p></div>
+  <div><h3>Agent orchestrates, code measures</h3><p>Your agent plans and comments. Only deterministic code makes calls, records responses and computes numbers. It never sees your keys.</p></div>
+  <div><h3>Verifiable and replicable</h3><p>Signed with your SSH key and checkable against GitHub. Others rerun a sample with their own keys and sign a verdict.</p></div>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <p class="sub">Pick your agent. Everything installs from this repository; you can read every line before you run it.
+    Requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> (or Python 3.9+) and <code>ssh-keygen</code>, which ships with macOS, Linux and Windows 10+.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
+    <button role="tab" data-tab="cursor">Cursor</button>
+    <button role="tab" data-tab="vscode">VS Code</button>
+    <button role="tab" data-tab="codex">Codex</button>
+    <button role="tab" data-tab="desktop">Claude Desktop</button>
+    <button role="tab" data-tab="cli">CLI only</button>
+  </div>
+
+  <div class="panel" data-panel="claude-code">
+    <p>Installs the full plugin: the skill, the local MCP server, and the <code>/benchmark</code>, <code>/verify-bundle</code> and <code>/replicate</code> commands. Run these two lines inside Claude Code:</p>
+    <div class="code"><pre><code data-tpl="/plugin marketplace add {REPO}
+/plugin install tool-benchmark@tool-benchmark"></code></pre><button class="copy">Copy</button></div>
+    <p class="hint">Then try: <code>/benchmark web search APIs</code></p>
+  </div>
+
+  <div class="panel" data-panel="cursor" hidden>
+    <p>Adds the local MCP server to Cursor. You'll see the exact command and can approve it before anything runs.</p>
+    <a class="btn primary install" data-deeplink="cursor" href="#">Add to Cursor</a>
+    <details><summary>What this installs</summary><div class="code"><pre><code data-tpl="{CONFIG_JSON}"></code></pre><button class="copy">Copy</button></div></details>
+    <p class="hint">Optional, gives the agent the full workflow: <code data-tpl="{UVX} install-skill --dest .cursor/skills/tool-benchmark"></code></p>
+  </div>
+
+  <div class="panel" data-panel="vscode" hidden>
+    <p>Adds the local MCP server to VS Code (Copilot agent mode).</p>
+    <a class="btn primary install" data-deeplink="vscode" href="#">Install in VS Code</a>
+    <a class="btn install" data-deeplink="vscode-insiders" href="#">VS Code Insiders</a>
+    <details><summary>What this installs</summary><div class="code"><pre><code data-tpl="{CONFIG_JSON}"></code></pre><button class="copy">Copy</button></div></details>
+  </div>
+
+  <div class="panel" data-panel="codex" hidden>
+    <p>1. Register the MCP server in <code>~/.codex/config.toml</code>:</p>
+    <div class="code"><pre><code data-tpl="[mcp_servers.tool-benchmark]
+command = &quot;uvx&quot;
+args = [&quot;--from&quot;, &quot;git+https://github.com/{REPO}&quot;, &quot;tool-benchmark-mcp&quot;]"></code></pre><button class="copy">Copy</button></div>
+    <p>2. Install the skill (if your Codex version supports skills; otherwise copy <code>AGENTS.md</code> into your project):</p>
+    <div class="code"><pre><code data-tpl="{UVX} install-skill --codex"></code></pre><button class="copy">Copy</button></div>
+  </div>
+
+  <div class="panel" data-panel="desktop" hidden>
+    <p>Add this to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config), then restart Claude Desktop:</p>
+    <div class="code"><pre><code data-tpl="{DESKTOP_JSON}"></code></pre><button class="copy">Copy</button></div>
+  </div>
+
+  <div class="panel" data-panel="cli" hidden>
+    <p>No agent needed. Readers don't need an AI to check a claim. Run it once to see the whole pipeline work on mock data:</p>
+    <div class="code"><pre><code data-tpl="{UVX} selftest"></code></pre><button class="copy">Copy</button></div>
+    <p>Verify someone's bundle:</p>
+    <div class="code"><pre><code data-tpl="{UVX} verify their-bundle.tar.gz --github their-handle"></code></pre><button class="copy">Copy</button></div>
+    <p class="hint">Prefer a permanent install? <code data-tpl="pipx install git+https://github.com/{REPO}"></code></p>
+  </div>
+
+  <p class="keys"><strong>API keys:</strong> put them in <code>~/.config/tool-benchmark/.env</code> (one <code>NAME=value</code> per line).
+    The MCP server loads them for the scripts. They never go through your agent, and they're scrubbed from everything that gets recorded.</p>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <div class="roles">
+    <article>
+      <span class="step">1</span><h3>Run</h3>
+      <p>Ask your agent: <em>“benchmark web search APIs”</em>. It maps the market from vendors' own docs, asks you once which providers and keys to use, then runs every query against every provider on your machine.
+        Every raw response is stored. You get a standard 14-section report and a bundle signed with your SSH key.</p>
+    </article>
+    <article>
+      <span class="step">2</span><h3>Verify</h3>
+      <p>Anyone downloads the bundle and runs <code>verify</code>, offline, in about a minute. It re-parses every result from its raw response, recomputes every score and re-renders the report.
+        Any edit anywhere is caught, and the signature is checked against the author's GitHub keys.</p>
+    </article>
+    <article>
+      <span class="step">3</span><h3>Replicate</h3>
+      <p>Others rerun a sample with <em>their own</em> keys. The bundle's hash picks which queries, so nobody can cherry-pick.
+        They sign a <span class="pill ok">CONFIRMED</span> <span class="pill warn">PARTIAL</span> or <span class="pill bad">REFUTED</span> verdict that travels with the bundle.</p>
+    </article>
+  </div>
+
+  <div class="honest">
+    <h3>What a bundle does not prove</h3>
+    <p>An author could fabricate raw responses and still sign a consistent bundle. Only independent replication catches that,
+      which is why attestations matter, and why results here show how many each bundle has. Timestamps are self-reported unless anchored externally,
+      and APIs drift, so old results may legitimately differ. Benchmark design (which queries, which settings) is disclosed, not proven fair.
+      <a data-repo-href="/blob/main/skills/tool-benchmark/references/trust-model.md" href="#">Read the full trust model →</a></p>
+  </div>
+</section>
+
+<section id="results" class="wrap">
+  <div class="results-head">
+    <div><h2>Verified results</h2>
+      <p class="sub">Community-submitted bundles. CI re-verifies each one before it's listed and again on every site build. Nothing here was computed by this website.</p></div>
+    <label class="filter">Category <select id="cat"><option value="">All</option></select></label>
+  </div>
+  <div id="bundles" class="bundles" aria-live="polite"><p class="empty">Loading…</p></div>
+</section>
+
+<section id="community" class="wrap">
+  <h2>Built in the open</h2>
+  <p class="sub">tool-benchmark is vendor-neutral and community-run. Vendors are welcome as contributors, and their own entries are always reviewed by people outside the vendor.</p>
+  <div class="contrib">
+    <a class="card" data-repo-href="/issues/new?template=new-category.yml" href="#"><h3>Propose a category</h3><p>Rerankers, OCR, browser agents… open a category pack with providers, datasets and metrics.</p></a>
+    <a class="card" data-repo-href="/issues/new?template=provider-adapter.yml" href="#"><h3>Add a provider</h3><p>Contribute an HTTP or MCP adapter. It's marked verified once someone outside the vendor has run it.</p></a>
+    <a class="card" data-repo-href="/issues/new?template=submit-bundle.yml" href="#"><h3>Submit a result</h3><p>Open a pull request with one JSON file pointing to your signed bundle. CI verifies it.</p></a>
+    <a class="card" data-repo-href="/issues/new?template=replication.yml" href="#"><h3>Replicate a result</h3><p>Rerun someone's benchmark with your own keys and post your signed attestation.</p></a>
+    <a class="card" data-repo-href="/discussions" href="#"><h3>Discuss</h3><p>Methodology, metrics and roadmap. Decisions are made in the open.</p></a>
+    <a class="card" data-repo-href="/blob/main/GOVERNANCE.md" href="#"><h3>Governance</h3><p>Neutrality rules, how maintainers are chosen, how decisions are made.</p></a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Apache-2.0 · <a data-repo-link="" href="#">Source</a> · <a data-repo-href="/blob/main/CONTRIBUTING.md" href="#">Contributing</a> ·
+    <a data-repo-href="/blob/main/CODE_OF_CONDUCT.md" href="#">Code of conduct</a> · <a data-repo-href="/blob/main/SECURITY.md" href="#">Security</a></p>
+  <p class="dim">This site is static, has no analytics and stores no cookies. Install buttons only configure your local tools.</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

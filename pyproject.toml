@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tool-benchmark"
+version = "2.0.0"
+description = "Local-first, verifiable benchmarking of APIs, tools and MCP servers: signed evidence bundles anyone can verify and replicate."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["benchmark", "evaluation", "mcp", "search", "verifiable", "reproducibility"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://amallia.github.io/tool-benchmark/"
+Repository = "https://github.com/amallia/tool-benchmark"
+Issues = "https://github.com/amallia/tool-benchmark/issues"
+
+[project.scripts]
+tool-benchmark = "tool_benchmark.cli:main"
+tool-benchmark-mcp = "tool_benchmark.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tool_benchmark"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/tool-benchmark" = "tool_benchmark/skill"
+"server/mcp_server.py" = "tool_benchmark/mcp_server.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["site", "registry", ".github"]

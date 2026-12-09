@@ -1,0 +1,26 @@
+name: Add or fix a provider adapter
+description: Add an API or MCP server to a category's providers.json
+labels: ["adapter"]
+body:
+  - type: input
+    id: provider
+    attributes: {label: Provider and category, placeholder: "Acme Search, web-search"}
+    validations: {required: true}
+  - type: input
+    id: docs
+    attributes: {label: Link to the provider's own API docs and pricing page}
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes: {label: Adapter type, options: [http, mcp (stdio), mcp_http, python]}
+    validations: {required: true}
+  - type: textarea
+    id: config
+    attributes: {label: Adapter JSON, render: json}
+  - type: textarea
+    id: smoke
+    attributes: {label: Smoke test output, description: "`tool-benchmark check` + `tool-benchmark run --limit 3` output (keys are never printed)", render: text}
+  - type: input
+    id: affiliation
+    attributes: {label: Your affiliation with this provider (or "none")}
+    validations: {required: true}

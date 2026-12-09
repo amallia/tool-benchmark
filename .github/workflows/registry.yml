@@ -1,0 +1,36 @@
+name: Verify submitted results
+# Runs on pull requests that add or change registry entries. Uses the verifier from the BASE branch,
+# never from the pull request, so a submission cannot weaken the checks it is judged by.
+on:
+  pull_request:
+    paths: ["registry/bundles/**"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the base branch (trusted verifier code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Take only registry entries from the pull request
+        run: |
+          git fetch origin "pull/${{ github.event.pull_request.number }}/head:pr"
+          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" pr)
+          echo "$CHANGED"
+          OTHER=$(echo "$CHANGED" | grep -v '^registry/bundles/' || true)
+          if [ -n "$OTHER" ]; then
+            echo "::error::Result submissions must only touch registry/bundles/. Open a separate pull request for other changes: $OTHER"
+            exit 1
+          fi
+          ENTRIES=$(echo "$CHANGED" | grep '^registry/bundles/.*\.json$' || true)
+          for f in $ENTRIES; do git show "pr:$f" > "$f" 2>/dev/null || true; done
+          echo "ENTRIES=$(echo $ENTRIES)" >> "$GITHUB_ENV"
+      - name: Verify each submitted bundle (download, hash, signature vs GitHub keys, full recompute)
+        if: env.ENTRIES != ''
+        run: python tools/build_registry.py --strict --only $ENTRIES --out /tmp/registry.json

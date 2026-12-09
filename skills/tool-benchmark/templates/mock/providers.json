@@ -1,0 +1,11 @@
+{
+  "category": "web-search (mock)",
+  "_note": "Fake providers for testing the pipeline without API keys.",
+  "defaults": {"timeout_s": 5, "retries": 1, "k": 10},
+  "providers": [
+    {"id": "alpha", "name": "Alpha", "type": "mock", "verified": true, "quality": 0.85, "latency_s": [0.02, 0.06], "pricing": {"per_1k_usd": 8}},
+    {"id": "beta", "name": "Beta", "type": "mock", "verified": true, "quality": 0.80, "latency_s": [0.01, 0.03], "pricing": {"per_1k_usd": 3}},
+    {"id": "gamma", "name": "Gamma", "type": "mock", "verified": true, "quality": 0.55, "latency_s": [0.005, 0.02], "pricing": {"per_1k_usd": 1}, "error_rate": 0.03},
+    {"id": "delta", "name": "Delta", "type": "mock", "verified": false, "quality": 0.60, "latency_s": [0.03, 0.08], "pricing": {"per_1k_usd": 12}}
+  ]
+}

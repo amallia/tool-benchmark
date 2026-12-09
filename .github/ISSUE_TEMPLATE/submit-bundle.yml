@@ -1,0 +1,23 @@
+name: Submit a result (help)
+description: Need help publishing a signed bundle to the results page? (You can also just open a PR, see registry/README.md)
+labels: ["registry"]
+body:
+  - type: markdown
+    attributes:
+      value: "The fastest path is a pull request adding one file to `registry/bundles/`. See registry/README.md. Use this form if you'd like help."
+  - type: input
+    id: url
+    attributes: {label: Bundle URL (.tar.gz)}
+    validations: {required: true}
+  - type: input
+    id: github
+    attributes: {label: GitHub handle whose SSH key signed the bundle}
+    validations: {required: true}
+  - type: textarea
+    id: verify
+    attributes: {label: Output of `tool-benchmark verify <bundle> --github <you>`, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: disclosure
+    attributes: {label: Conflicts of interest, description: "Do you work for or hold equity in any provider in this benchmark?"}
+    validations: {required: true}
